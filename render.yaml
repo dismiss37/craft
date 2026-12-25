@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: xnf-crafts
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: XNF_HTTPS
+        value: "1"
+      # Persistent database ke liye (Render: disk sirf paid plan par milta hai)
+      # - key: XNF_DATA_DIR
+      #   value: /var/data
+    # disk:
+    #   name: xnf-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
